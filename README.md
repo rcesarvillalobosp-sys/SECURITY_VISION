@@ -97,3 +97,7 @@ Las 10 fases del plan están completas. Lo pendiente y sus motivos están en el 
 - medir TensorRT;
 - evaluar el modelo EPP con imágenes reales del lugar de despliegue;
 - corrección de datos `no_boots_relabel_v1`.
+
+---
+
+Autor: **Ricardo Villalobos Perez**

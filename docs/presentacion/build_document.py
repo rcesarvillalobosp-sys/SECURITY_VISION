@@ -42,8 +42,8 @@ pdfmetrics.registerFontFamily("Body", normal="Body", bold="BodyB", italic="Body"
 
 INK = colors.HexColor("#14202c")
 MUTED = colors.HexColor("#5f6b78")
-ACCENT = colors.HexColor("#0e9f9a")
-NAVY = colors.HexColor("#0f2a43")
+ACCENT = colors.HexColor("#5f8f12")
+NAVY = colors.HexColor("#17231b")
 LIGHT = colors.HexColor("#f3f5f7")
 GRID = colors.HexColor("#d7dde3")
 OK = colors.HexColor("#1f9d63")
@@ -66,7 +66,7 @@ ss = {
     "cellb": ParagraphStyle("cellb", fontName="BodySB", fontSize=8.2, leading=10.8, textColor=INK),
     "cellm": ParagraphStyle("cellm", fontName="Mono", fontSize=7.6, leading=10, textColor=INK),
     "quote": ParagraphStyle("quote", fontName="Body", fontSize=10, leading=14, textColor=NAVY, leftIndent=10,
-                            borderPadding=(6, 8, 6, 8), backColor=colors.HexColor("#e6f5f4"), spaceBefore=4,
+                            borderPadding=(6, 8, 6, 8), backColor=colors.HexColor("#eef6dc"), spaceBefore=4,
                             spaceAfter=8),
 }
 
@@ -137,9 +137,9 @@ def arrow(d, x1, y1, x2, y2, c=MUTED):
 
 def diagram_pipeline():
     d = Drawing(W, 150)
-    steps = [("Cámara\nRTSP / USB", LIGHT), ("Captura\nPyAV + FrameSlot", LIGHT), ("Detección\nRT-DETRv2 · ONNX", colors.HexColor("#dcf2f0")),
+    steps = [("Cámara\nRTSP / USB", LIGHT), ("Captura\nPyAV + FrameSlot", LIGHT), ("Detección\nRT-DETRv2 · ONNX", colors.HexColor("#e4f2c8")),
              ("Tracking\nByteTrack + Kalman", LIGHT), ("Asociación\nEPP → persona", LIGHT),
-             ("Reglas\nventana temporal", colors.HexColor("#dcf2f0")), ("Incidente\n+ evidencia", colors.HexColor("#fde3e3"))]
+             ("Reglas\nventana temporal", colors.HexColor("#e4f2c8")), ("Incidente\n+ evidencia", colors.HexColor("#fde3e3"))]
     n = len(steps)
     bw, gap = (W - 6 * 8) / n, 8
     y = 82
@@ -164,7 +164,7 @@ def diagram_hexagon():
     d = Drawing(W, 262)
     cx, cy = W / 2, 120
     # núcleo
-    d.add(Rect(cx - 102, cy - 55, 204, 110, rx=10, ry=10, fillColor=colors.HexColor("#dcf2f0"), strokeColor=ACCENT,
+    d.add(Rect(cx - 102, cy - 55, 204, 110, rx=10, ry=10, fillColor=colors.HexColor("#e4f2c8"), strokeColor=ACCENT,
                strokeWidth=1.4))
     d.add(String(cx, cy + 36, "NÚCLEO (core)", fontName="BodyB", fontSize=9, fillColor=NAVY, textAnchor="middle"))
     for i, t in enumerate(["Dominio: taxonomía EPP, geometría, cumplimiento",
@@ -289,7 +289,7 @@ def cover(c, doc):
     c.setFont("BodyB", 38)
     c.drawString(22 * mm, h - 70 * mm, "Security Vision")
     c.setFont("Body", 15)
-    c.setFillColor(colors.HexColor("#8fe0da"))
+    c.setFillColor(colors.HexColor("#c8f031"))
     c.drawString(22 * mm, h - 82 * mm, "Plataforma de videovigilancia con IA para supervisar")
     c.drawString(22 * mm, h - 89 * mm, "el uso de equipos de protección individual (EPP)")
     c.setFillColor(colors.HexColor("#c9d3dd"))

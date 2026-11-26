@@ -8,7 +8,7 @@ import { useAuth } from "../../lib/auth";
 type Pt = [number, number];
 interface Draft { id: string | null; name: string; kind: "ppe" | "restricted"; profile_id: string; polygon: Pt[] }
 
-const ZONE_COLORS = ["#f5a524", "#5aa9ff", "#b58cff", "#2bd17e", "#ff8c1a", "#e86bb0"];
+const ZONE_COLORS = ["#c8f031", "#5aa9ff", "#b58cff", "#2bd17e", "#ff8c1a", "#e86bb0"];
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 const round = (v: number) => Math.round(v * 10000) / 10000;
 
@@ -165,13 +165,13 @@ export function ZoneEditor() {
                 <g>
                   {drawing
                     ? <polyline points={pts([...draft.polygon, ...(hover ? [hover] : [])])}
-                        fill="none" stroke="#f5a524" strokeWidth={2} strokeDasharray="6 4" />
-                    : <polygon points={pts(draft.polygon)} fill="#f5a524" fillOpacity={0.2} stroke="#f5a524" strokeWidth={2.5} />}
+                        fill="none" stroke="#c8f031" strokeWidth={2} strokeDasharray="6 4" />
+                    : <polygon points={pts(draft.polygon)} fill="#c8f031" fillOpacity={0.2} stroke="#c8f031" strokeWidth={2.5} />}
                   {!drawing && writable && draft.polygon.map((p, i) => {
                     const q = draft.polygon[(i + 1) % draft.polygon.length];
                     const mid: Pt = [round((p[0] + q[0]) / 2), round((p[1] + q[1]) / 2)];
                     return (
-                      <circle key={`m${i}`} cx={X(mid)} cy={Y(mid)} r={4.5} fill="#f5a524" fillOpacity={0.5}
+                      <circle key={`m${i}`} cx={X(mid)} cy={Y(mid)} r={4.5} fill="#c8f031" fillOpacity={0.5}
                         className="cursor-copy" aria-label="Insertar vértice"
                         onPointerDown={(e) => {
                           e.stopPropagation();
@@ -185,7 +185,7 @@ export function ZoneEditor() {
                   })}
                   {draft.polygon.map((p, i) => (
                     <circle key={i} cx={X(p)} cy={Y(p)} r={i === 0 && drawing ? 8 : 6}
-                      fill={i === 0 && drawing ? "#f5a524" : "#0b1016"} stroke="#f5a524" strokeWidth={2}
+                      fill={i === 0 && drawing ? "#c8f031" : "#0b1016"} stroke="#c8f031" strokeWidth={2}
                       className={drawing ? "" : "cursor-move"}
                       onPointerDown={(e) => {
                         if (drawing || !writable) return;

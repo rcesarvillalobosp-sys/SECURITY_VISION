@@ -42,7 +42,7 @@ export function Reports() {
       yAxis: [{ type: "value", minInterval: 1, name: "incidentes", ...AXIS },
         { type: "value", min: 0, max: 100, name: "%", ...AXIS, splitLine: { show: false } }],
       series: [
-        { name: "Incidentes", type: "bar", data: days.map((d) => d.incidents), barMaxWidth: 18, itemStyle: { color: "#f5a524" } },
+        { name: "Incidentes", type: "bar", data: days.map((d) => d.incidents), barMaxWidth: 18, itemStyle: { color: "#c8f031" } },
         { name: "Cumplimiento %", type: "line", yAxisIndex: 1, data: days.map((d) => d.compliance_pct), connectNulls: false,
           symbol: "circle", symbolSize: 6, lineStyle: { color: STATUS_COLOR.CUMPLIMIENTO, width: 2 },
           itemStyle: { color: STATUS_COLOR.CUMPLIMIENTO } },
