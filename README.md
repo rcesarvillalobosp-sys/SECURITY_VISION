@@ -1,5 +1,7 @@
 # Security Vision
 
+**Documento de presentación (PDF):** [docs/presentacion/Security-Vision-Presentacion.pdf](docs/presentacion/Security-Vision-Presentacion.pdf)
+
 Plataforma modular de videovigilancia con IA para supervisar el uso de **equipos de protección individual (EPP)**: casco, chaleco, botas, guantes y gafas. Procesa todo en local, sin reconocimiento facial ni biometría, con una arquitectura hexagonal y proveedores intercambiables (fuente de vídeo, motor de inferencia, modelo, tracker).
 
 **Funcionalidad:**
