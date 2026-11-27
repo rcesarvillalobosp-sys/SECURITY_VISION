@@ -15,6 +15,14 @@ Plataforma modular de videovigilancia con IA para supervisar el uso de **equipos
 - alertas por webhook firmado y correo, y reportes en PDF y Excel;
 - métricas Prometheus, trazas OpenTelemetry y pruebas de carga.
 
+## Prueba en vivo
+
+[![Prueba en vivo con cámara](docs/demo/prueba-en-vivo.webp)](docs/demo/prueba-en-vivo.mp4)
+
+Prueba realizada por el autor frente a una cámara: el sistema detecta en tiempo real casco, guantes y lentes de
+seguridad; al retirarlos, el motor de reglas confirma los incumplimientos («sin casco», «sin guantes») y los registra
+como incidentes. [Ver el video (MP4)](docs/demo/prueba-en-vivo.mp4).
+
 ## Documentación
 
 | | |
