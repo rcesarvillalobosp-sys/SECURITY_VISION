@@ -3,20 +3,21 @@
 /* Sala de control: fondo profundo, paneles con borde fino, cifras en monoespaciada.
    Los colores de estado son los mismos en toda la aplicación (vídeo, tablas, gráficas). */
 @theme {
-  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-sans: "Chivo", system-ui, sans-serif;
+  --font-mono: "Chivo Mono", ui-monospace, monospace;
 
-  --color-ink-950: #070a0e;
-  --color-ink-900: #0b1016;
-  --color-ink-850: #0f151d;
-  --color-ink-800: #141c26;
-  --color-ink-700: #1e2834;
-  --color-ink-600: #2a3644;
-  --color-ink-400: #6b7a8c;
-  --color-ink-300: #93a1b2;
-  --color-ink-100: #dbe3ec;
+  /* Negro de grabador, sin tinte azul */
+  --color-ink-950: #070707;
+  --color-ink-900: #0e0e0e;
+  --color-ink-850: #141414;
+  --color-ink-800: #1b1b1b;
+  --color-ink-700: #292929;
+  --color-ink-600: #383838;
+  --color-ink-400: #7c7c7c;
+  --color-ink-300: #a6a6a6;
+  --color-ink-100: #ececec;
 
-  --color-signal: #c8f031; /* acento: verde de alta visibilidad (chalecos EPP) */
+  --color-signal: #c8f031; /* verde de alta visibilidad de los chalecos EPP */
   --color-ok: #2bd17e;
   --color-review: #f2c94c;
   --color-possible: #ff8c1a;
@@ -40,11 +41,66 @@ body {
   background-size: 32px 32px;
 }
 
-.label { @apply text-[11px] font-medium uppercase tracking-[0.12em] text-ink-400; }
-.panel { @apply rounded-md border border-ink-700 bg-ink-900/80; }
+.label { @apply text-[11px] font-medium uppercase tracking-[0.14em] text-ink-400; font-family: var(--font-mono); }
+/* Paneles con esquinas de visor de cámara */
+.panel {
+  --vf: rgb(200 240 49 / 0.55);
+  border: 1px solid var(--color-ink-700);
+  border-radius: 0;
+  background:
+    linear-gradient(var(--vf), var(--vf)) top left / 12px 1px no-repeat,
+    linear-gradient(var(--vf), var(--vf)) top left / 1px 12px no-repeat,
+    linear-gradient(var(--vf), var(--vf)) top right / 12px 1px no-repeat,
+    linear-gradient(var(--vf), var(--vf)) top right / 1px 12px no-repeat,
+    linear-gradient(var(--vf), var(--vf)) bottom left / 12px 1px no-repeat,
+    linear-gradient(var(--vf), var(--vf)) bottom left / 1px 12px no-repeat,
+    linear-gradient(var(--vf), var(--vf)) bottom right / 12px 1px no-repeat,
+    linear-gradient(var(--vf), var(--vf)) bottom right / 1px 12px no-repeat,
+    rgb(14 14 14 / 0.88);
+}
 .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 
 @keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgb(255 59 59 / 0.6); } 100% { box-shadow: 0 0 0 10px rgb(255 59 59 / 0); } }
 .pulse-alert { animation: pulse-ring 1.6s ease-out infinite; }
 
 :focus-visible { outline: 2px solid var(--color-signal); outline-offset: 2px; }
+
+/* Barra OSD del grabador: canales, REC, fecha y hora */
+.osd-bar { display: flex; align-items: stretch; gap: 16px; min-height: 48px; padding: 0 14px; background: #000; border-bottom: 1px solid var(--color-ink-700); }
+.osd-ch { display: flex; align-items: stretch; gap: 2px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.osd-ch::-webkit-scrollbar { display: none; }
+.ch { display: flex; align-items: center; gap: 8px; padding: 0 12px; color: var(--color-ink-300); font-size: 13px; white-space: nowrap; border-top: 3px solid transparent; }
+.ch:hover { color: #fff; background: var(--color-ink-850); }
+.ch-n { font: 500 11px/1 var(--font-mono); color: var(--color-ink-400); letter-spacing: .04em; }
+.ch-on { color: #000; background: var(--color-signal); border-top-color: #000; font-weight: 600; }
+.ch-on:hover { color: #000; background: var(--color-signal); }
+.ch-on .ch-n { color: #000; }
+.ch-sm { font-size: 12px; padding: 0 9px; }
+.ch-sep { align-self: center; padding: 0 6px 0 14px; margin-left: 6px; font: 500 10px/1 var(--font-mono); letter-spacing: .2em; color: var(--color-ink-400); border-left: 1px solid var(--color-ink-700); }
+.osd-bar { position: relative; z-index: 20; }
+.cfg { position: relative; display: flex; }
+.cfg summary { list-style: none; cursor: pointer; height: 100%; }
+.cfg summary::-webkit-details-marker { display: none; }
+.cfg summary::after { content: ""; width: 6px; height: 6px; margin-left: 2px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; rotate: 45deg; translate: 0 -2px; }
+.cfg[open] summary { color: #fff; background: var(--color-ink-850); }
+.cfg-menu { position: absolute; top: 100%; left: 0; min-width: 220px; display: flex; flex-direction: column; background: #000; border: 1px solid var(--color-ink-700); border-top: 2px solid var(--color-signal); }
+.cfg-menu .ch { padding: 10px 12px; border-top: 0; }
+.osd-right { margin-left: auto; display: flex; align-items: center; gap: 16px; white-space: nowrap; }
+.osd-clock { font-size: 13px; color: #fff; text-shadow: 1px 1px 0 #000; letter-spacing: .03em; }
+.osd-rec { font: 600 11px/1 var(--font-mono); color: #fff; letter-spacing: .1em; }
+.rec-dot { width: 9px; height: 9px; border-radius: 50%; }
+.rec-dot.bg-ok { background: var(--color-alert); animation: rec 1.2s steps(2) infinite; }
+@keyframes rec { 50% { opacity: .2; } }
+.osd-user { font-size: 12px; color: var(--color-ink-400); max-width: 200px; overflow: hidden; text-overflow: ellipsis; }
+.osd-user:hover { color: #fff; }
+.osd-out { font: 500 11px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--color-ink-300); border: 1px solid var(--color-ink-600); padding: 6px 9px; cursor: pointer; }
+.osd-out:hover { color: #000; background: var(--color-signal); border-color: var(--color-signal); }
+.osd-mark { position: fixed; right: 18px; bottom: 12px; z-index: 0; pointer-events: none; text-align: right; font: 600 12px/1.1 var(--font-mono); letter-spacing: .22em; color: rgb(255 255 255 / .28); }
+.osd-mark small { display: block; font-size: 9px; letter-spacing: .3em; margin-top: 3px; }
+@media (max-width: 900px) {
+  .osd-bar { flex-direction: column; gap: 0; padding: 0; }
+  .osd-right { margin: 0; padding: 6px 12px; gap: 12px; border-top: 1px solid var(--color-ink-800); }
+  .osd-user { display: none; }
+  .ch { padding: 10px 12px; }
+  .osd-mark { display: none; }
+}

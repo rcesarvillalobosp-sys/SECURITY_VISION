@@ -4,7 +4,7 @@ import { useAuth } from "../lib/auth";
 import { fmtTime, MISSING_LABEL } from "../lib/format";
 import { live, useLiveVersion, type LiveEvent } from "../lib/live";
 
-interface NavItem { to: string; label: string; icon: string; perm?: string }
+interface NavItem { to: string; label: string; icon?: string; perm?: string }
 const NAV: NavItem[] = [
   { to: "/", label: "Panel", icon: "M3 13h8V3H3zm10 8h8V11h-8zM3 21h8v-6H3zm10-18v6h8V3z" },
   { to: "/monitor", label: "Monitoreo", icon: "M4 5h16v11H4zM8 20h8M12 16v4" },
@@ -21,24 +21,17 @@ const ADMIN: NavItem[] = [
   { to: "/admin/audit", label: "Auditoría", icon: "M4 4h16v16H4zM8 9h8M8 13h8M8 17h4", perm: "audit:read" },
 ];
 
-function NavItems({ items }: { items: NavItem[] }) {
+/** Canales del grabador: cada sección es un canal con su número, como en un DVR. */
+function Channels({ items, start, small }: { items: NavItem[]; start: number; small?: boolean }) {
   return (
     <>
-      {items.map((n) => (
+      {items.map((n, i) => (
         <NavLink key={n.to} to={n.to} end={n.to === "/"} title={n.label}
-          className={({ isActive }) => `flex shrink-0 items-center gap-2.5 rounded px-2.5 py-2 text-sm transition ${isActive
-            ? "bg-ink-800 text-ink-100 shadow-[inset_2px_0_0_var(--color-signal)]" : "text-ink-300 hover:bg-ink-850 hover:text-ink-100"}`}>
-          <Icon d={n.icon} /><span className="hidden lg:inline">{n.label}</span>
+          className={({ isActive }) => `ch ${small ? "ch-sm" : ""} ${isActive ? "ch-on" : ""}`}>
+          <span className="ch-n">CH{String(start + i).padStart(2, "0")}</span><span className="ch-l">{n.label}</span>
         </NavLink>
       ))}
     </>
-  );
-}
-
-function Icon({ d }: { d: string }) {
-  return (
-    <svg viewBox="0 0 24 24" className="size-[18px] shrink-0" fill="none" stroke="currentColor" strokeWidth={1.6}
-      strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={d} /></svg>
   );
 }
 
@@ -48,7 +41,7 @@ function Clock() {
     const id = window.setInterval(() => setNow(new Date()), 1000);
     return () => window.clearInterval(id);
   }, []);
-  return <span className="num text-sm text-ink-300">{now.toLocaleTimeString("es-ES")}</span>;
+  return <span className="osd-clock num">{now.toLocaleDateString("sv-SE")} {now.toLocaleTimeString("es-ES")}</span>;
 }
 
 function ConnState() {
@@ -58,7 +51,7 @@ function ConnState() {
   const label = s === "open" ? "En vivo" : s === "connecting" ? "Conectando" : "Sin conexión";
   return (
     <span className="flex items-center gap-2 text-xs text-ink-300" title="Conexión de datos en vivo">
-      <span className={`size-2 rounded-full ${color}`} />{label}
+      <span className={`rec-dot ${color}`} /><span className="osd-rec">{s === "open" ? "REC" : "STBY"}</span>{label}
     </span>
   );
 }
@@ -96,36 +89,28 @@ export function Shell({ children }: { children: ReactNode }) {
     live.start();
   }, []);
   return (
-    <div className="grid-bg flex h-full min-h-0 flex-col md:flex-row">
-      <aside className="flex shrink-0 items-center gap-1 border-b border-ink-700 bg-ink-900 px-3 py-2 md:w-16 lg:w-56 md:flex-col md:items-stretch md:border-r md:border-b-0 md:px-3 md:py-4">
-        <div className="mr-3 flex items-center gap-2 md:mr-0 md:mb-6 md:px-2">
-          <span className="grid size-7 place-items-center rounded bg-signal text-ink-950">
-            <svg viewBox="0 0 24 24" className="size-4" fill="currentColor" aria-hidden><path d="M12 2 3 6v6c0 5 4 9 9 10 5-1 9-5 9-10V6z" /></svg>
-          </span>
-          <span className="hidden text-sm font-semibold tracking-wide sm:inline">SECURITY VISION</span>
-        </div>
-        <nav className="flex min-w-0 gap-1 overflow-x-auto md:flex-col md:overflow-visible" aria-label="Navegación principal">
-          <NavItems items={main} />
-          {admin.length > 0 && (
-            <>
-              <span className="mx-1 w-px shrink-0 self-stretch bg-ink-700 md:mx-0 md:mt-4 md:mb-1 md:h-auto md:w-auto md:bg-transparent md:px-2.5">
-                <span className="label hidden lg:inline">Administración</span></span>
-              <NavItems items={admin} />
-            </>
-          )}
+    <div className="grid-bg flex h-full min-h-0 flex-col">
+      <header className="osd-bar">
+        <nav className="osd-ch" aria-label="Navegación principal">
+          <Channels items={main} start={1} />
         </nav>
-        <div className="ml-auto flex items-center gap-3 md:mt-auto md:ml-0 md:flex-col md:items-stretch md:gap-2 md:border-t md:border-ink-700 md:pt-4">
-          <NavLink to="/account" className="hidden truncate rounded px-1 py-0.5 text-xs text-ink-400 hover:text-ink-100 md:block" title="Mi cuenta">{me?.email}</NavLink>
-          <button onClick={logout} className="rounded px-2 py-1 text-left text-xs text-ink-300 hover:bg-ink-800">Cerrar sesión</button>
-        </div>
-      </aside>
-      <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-        <header className="flex h-11 shrink-0 items-center justify-end gap-5 border-b border-ink-700 bg-ink-900/70 px-4 backdrop-blur">
+          {admin.length > 0 && (
+            <details className="cfg">
+              <summary className="ch ch-sm"><span className="ch-n">CFG</span><span className="ch-l">Configuración</span></summary>
+              <div className="cfg-menu" onClick={(e) => (e.currentTarget.parentElement as HTMLDetailsElement).open = false}>
+                <Channels items={admin} start={main.length + 1} small />
+              </div>
+            </details>
+          )}
+        <div className="osd-right">
           <ConnState />
           <Clock />
-        </header>
-        <main className="min-h-0 flex-1 overflow-auto p-3 sm:p-5">{children}</main>
-      </div>
+          <NavLink to="/account" className="osd-user" title="Mi cuenta">{me?.email}</NavLink>
+          <button onClick={logout} className="osd-out">Salir</button>
+        </div>
+      </header>
+      <main className="relative z-[1] min-h-0 flex-1 overflow-auto p-3 sm:p-5">{children}</main>
+      <div className="osd-mark" aria-hidden>SECURITY VISION<small>EPP · VIDEO IP</small></div>
       <AlertToasts />
     </div>
   );
